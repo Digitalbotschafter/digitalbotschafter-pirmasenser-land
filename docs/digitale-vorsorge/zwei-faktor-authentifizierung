@@ -1,0 +1,802 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>Zwei-Faktor-Authentifizierung und Passkeys verstehen</title>
+
+<style>
+
+:root{
+    --primary:#0F4C81;
+    --secondary:#1D70B8;
+    --accent:#D9A520;
+    --light:#F8F9FA;
+    --dark:#2D3748;
+}
+
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+}
+
+body{
+    font-family:'Segoe UI',sans-serif;
+    background:var(--light);
+    color:var(--dark);
+    line-height:1.7;
+}
+
+.hero{
+    background:linear-gradient(
+        135deg,
+        var(--primary),
+        var(--secondary)
+    );
+    color:white;
+    padding:2rem 1.5rem;
+}
+
+.container{
+    max-width:1200px;
+    margin:auto;
+}
+
+.chapter{
+    color:#FFD700;
+    text-transform:uppercase;
+    font-weight:bold;
+    letter-spacing:2px;
+    margin-bottom:1rem;
+}
+
+.hero h1{
+    font-size:clamp(2rem,6vw,4rem);
+    line-height:1.1;
+    max-width:900px;
+    margin-bottom:1rem;
+}
+
+.subtitle{
+    font-size:1.2rem;
+    opacity:0.95;
+}
+
+section{
+    padding:2rem;
+}
+
+h2{
+    color:var(--primary);
+    margin-bottom:1.5rem;
+    line-height:1.2;
+}
+
+.card-grid{
+    display:grid;
+    grid-template-columns:repeat(auto-fit,minmax(240px,1fr));
+    gap:1.5rem;
+}
+
+.card{
+    background:white;
+    padding:1.8rem;
+    border-radius:18px;
+    border:1px solid #E6E6E6;
+    box-shadow:0 8px 20px rgba(0,0,0,.06);
+}
+
+.card h3{
+    margin-bottom:1rem;
+}
+
+.tip{
+    background:#FFF7DD;
+    border-left:6px solid var(--accent);
+    padding:1rem;
+    border-radius:10px;
+}
+
+.remember{
+    background:#EAF5EE;
+    border-left:6px solid #2E7D32;
+    padding:1rem;
+    border-radius:10px;
+}
+
+footer{
+    background:white;
+    text-align:center;
+    padding:3rem;
+    margin-top:3rem;
+}
+
+a{
+    color:white;
+    text-decoration:none;
+}
+
+ul{
+    margin-left:1.5rem;
+}
+
+@media (max-width:768px){
+
+.hero{
+    padding:2rem 1.5rem;
+}
+
+.hero h1{
+    font-size:2rem;
+    line-height:1.15;
+}
+
+.chapter{
+    font-size:0.9rem;
+}
+
+section{
+    padding:2rem 1rem;
+}
+
+.card{
+    padding:1.2rem;
+}
+
+}
+
+</style>
+
+</head>
+
+<body>
+
+<header class="hero">
+
+<div class="container">
+
+<a href="../index.html">
+← Zur Übersicht
+</a>
+
+<p class="chapter">
+Digitale Vorsorge
+</p>
+
+<h1>
+Zwei-Faktor-Authentifizierung<br>
+und Passkeys verstehen
+</h1>
+
+<p class="subtitle">
+Mehr Sicherheit für Deine Konten ohne Fachchinesisch
+</p>
+
+</div>
+
+</header>
+
+<main class="container">
+
+<section>
+
+<h2>
+Warum Passwörter heute oft nicht mehr ausreichen
+</h2>
+
+<div class="card">
+
+<p>
+Früher genügte häufig ein Benutzername und ein Passwort.
+</p>
+
+<br>
+
+<p>
+Heute werden wichtige Online-Konten immer häufiger zusätzlich geschützt. Der Grund dafür ist einfach:
+</p>
+
+<br>
+
+<ul>
+<li>Passwörter können erraten werden</li>
+<li>Passwörter können gestohlen werden</li>
+<li>Passwörter werden oft mehrfach verwendet</li>
+<li>Kriminelle versuchen regelmäßig Konten zu übernehmen</li>
+</ul>
+
+<br>
+
+<p>
+Deshalb setzen immer mehr Anbieter auf zusätzliche Sicherheitsmechanismen.
+</p>
+
+</div>
+
+</section>
+
+<section>
+
+<h2>
+Was bedeutet Zwei-Faktor-Authentifizierung?
+</h2>
+
+<div class="card">
+
+<p>
+Bei der Zwei-Faktor-Authentifizierung (2FA) reicht ein Passwort allein nicht mehr aus.
+</p>
+
+<br>
+
+<p>
+Nach der Eingabe des Passworts wird ein zweiter Nachweis verlangt.
+</p>
+
+<br>
+
+<p>
+Das kann zum Beispiel ein Sicherheitscode, eine Bestätigung auf dem Smartphone oder eine Authenticator-App sein.
+</p>
+
+<br>
+
+<p>
+Dadurch wird es deutlich schwieriger, ein Konto zu übernehmen.
+</p>
+
+</div>
+
+</section>
+
+<section>
+
+<h2>
+Die häufigsten Varianten
+</h2>
+
+<div class="card-grid">
+
+<div class="card">
+<h3>📱 SMS-Code</h3>
+
+<p>
+Nach der Anmeldung wird ein Sicherheitscode per SMS zugesendet.
+</p>
+
+<p>
+Dieser Code muss zusätzlich zum Passwort eingegeben werden.
+</p>
+
+</div>
+
+<div class="card">
+<h3>🔢 Authenticator-App</h3>
+
+<p>
+Eine App erzeugt regelmäßig neue Sicherheitscodes oder bestätigt Anmeldungen direkt auf dem Smartphone.
+</p>
+
+</div>
+
+<div class="card">
+<h3>✅ Gerätebestätigung</h3>
+
+<p>
+Manche Anbieter senden eine Anfrage an ein bereits angemeldetes Gerät.
+</p>
+
+<p>
+Dort wird die Anmeldung bestätigt.
+</p>
+
+</div>
+
+<div class="card">
+<h3>🔐 Sicherheitsschlüssel</h3>
+
+<p>
+Einige Nutzer verwenden spezielle Sicherheitsgeräte per USB oder NFC.
+</p>
+
+</div>
+
+</div>
+
+</section>
+
+<section>
+
+<div class="remember">
+
+<h3>📌 Merke Dir</h3>
+
+<p>
+Der zweite Faktor ersetzt das Passwort nicht.
+</p>
+
+<br>
+
+<p>
+Er ergänzt es und erschwert Unbefugten erheblich die Anmeldung.
+</p>
+
+</div>
+
+</section>
+
+<section>
+
+<h2>
+Authenticator-Apps verstehen
+</h2>
+
+<div class="card">
+
+<p>
+Viele Menschen nutzen bereits eine Authenticator-App, ohne sich dessen bewusst zu sein.
+</p>
+
+<br>
+
+<p>
+Wenn Du bei einer Anmeldung einen sechsstelligen Code aus einer App eingeben musst, verwendest Du wahrscheinlich bereits eine solche Lösung.
+</p>
+
+</div>
+
+</section>
+
+<section>
+
+<div class="card-grid">
+
+<div class="card">
+
+<h3>🔵 Microsoft Authenticator</h3>
+
+<p>
+Eine der bekanntesten Authenticator-Apps.
+</p>
+
+<p>
+Sie kann Sicherheitscodes erzeugen und bei vielen Microsoft-Diensten Anmeldungen direkt bestätigen.
+</p>
+
+</div>
+
+<div class="card">
+
+<h3>🟢 Google Authenticator</h3>
+
+<p>
+Erzeugt Sicherheitscodes für viele verschiedene Internetdienste.
+</p>
+
+<p>
+Die App wird unabhängig vom verwendeten E-Mail-Anbieter genutzt.
+</p>
+
+</div>
+
+<div class="card">
+
+<h3>🔐 Bitwarden</h3>
+
+<p>
+Bitwarden ist in erster Linie ein Passwortmanager.
+</p>
+
+<p>
+Zusätzlich unterstützt Bitwarden auch die Erzeugung von Zwei-Faktor-Codes (TOTP).
+</p>
+
+<p>
+Dadurch können Passwörter und Sicherheitscodes in einer Anwendung verwaltet werden.
+</p>
+
+</div>
+
+<div class="card">
+
+<h3>📲 Authy</h3>
+
+<p>
+Eine weitere bekannte Authenticator-App mit Funktionen für mehrere Geräte und Sicherungsmöglichkeiten.
+</p>
+
+</div>
+
+</div>
+
+</section>
+
+<section>
+
+<h2>
+Passwortmanager und Authenticator in einer App?
+</h2>
+
+<div class="card">
+
+<p>
+Viele Menschen nutzen heute sowohl einen Passwortmanager als auch eine Authenticator-App.
+</p>
+
+<br>
+
+<p>
+Einige Lösungen wie Bitwarden können beides übernehmen:
+</p>
+
+<br>
+
+<ul>
+<li>🔑 Verwaltung von Passwörtern</li>
+<li>🔢 Erzeugung von Sicherheitscodes</li>
+<li>☁️ Synchronisation über mehrere Geräte</li>
+</ul>
+
+<br>
+
+<p>
+Andere Nutzer bevorzugen hingegen eine Trennung und verwenden beispielsweise Bitwarden für Passwörter und Microsoft Authenticator oder Google Authenticator für die zweite Sicherheitsstufe.
+</p>
+
+</div>
+
+</section>
+
+<section>
+
+<h2>
+Das große Thema Gerätewechsel
+</h2>
+
+<div class="card">
+
+<p>
+Viele Probleme mit Zwei-Faktor-Authentifizierung entstehen nicht bei der Einrichtung,
+sondern beim Wechsel auf ein neues Smartphone.
+</p>
+
+<br>
+
+<p>
+Auf dem alten Gerät funktionieren Authenticator-Apps, Benachrichtigungen und Passkeys meist problemlos.
+</p>
+
+<br>
+
+<p>
+Beim Umzug auf ein neues Gerät wird jedoch oft vergessen, dass diese Sicherheitsfunktionen ebenfalls übertragen oder neu eingerichtet werden müssen.
+</p>
+
+<br>
+
+<p>
+Deshalb sollte das alte Smartphone niemals sofort gelöscht oder verkauft werden.
+</p>
+
+</div>
+
+</section>
+
+<section>
+
+<div class="remember">
+
+<h3>📌 Merke Dir</h3>
+
+<p>
+Vor dem Zurücksetzen des alten Geräts solltest Du prüfen, ob Authenticator-Apps, Passkeys und Wiederherstellungsmöglichkeiten auf dem neuen Gerät funktionieren.
+</p>
+
+</div>
+
+</section>
+
+<section>
+
+<h2>
+Wiederherstellungscodes nicht vergessen
+</h2>
+
+<div class="card">
+
+<p>
+Viele Anbieter stellen sogenannte Wiederherstellungscodes bereit.
+</p>
+
+<br>
+
+<p>
+Diese Codes dienen als Notfallzugang, wenn:
+</p>
+
+<br>
+
+<ul>
+<li>das Smartphone verloren geht</li>
+<li>die Authenticator-App nicht mehr verfügbar ist</li>
+<li>ein Gerätewechsel nicht wie geplant funktioniert</li>
+<li>kein Zugriff auf den zweiten Faktor möglich ist</li>
+</ul>
+
+<br>
+
+<p>
+Erstaunlich viele Nutzer speichern diese wichtigen Informationen jedoch gar nicht oder wissen nicht mehr, wo sie abgelegt wurden.
+</p>
+
+</div>
+
+</section>
+
+<section>
+
+<div class="tip">
+
+<h3>💡 Mein Tipp</h3>
+
+<p>
+Wiederherstellungscodes gehören nicht ausschließlich auf das Smartphone.
+</p>
+
+<br>
+
+<p>
+Bewahre sie an einem sicheren Ort auf, an dem Du sie auch nach einem Gerätewechsel noch erreichen kannst.
+</p>
+
+</div>
+
+</section>
+
+<section>
+
+<h2>
+Was sind Passkeys?
+</h2>
+
+<div class="card">
+
+<p>
+Passkeys gelten als Nachfolger klassischer Passwörter.
+</p>
+
+<br>
+
+<p>
+Bei der Anmeldung musst Du häufig kein Passwort mehr eingeben.
+</p>
+
+<br>
+
+<p>
+Stattdessen wird die Anmeldung mit dem Fingerabdruck, der Gesichtserkennung oder der Geräte-PIN freigegeben.
+</p>
+
+<br>
+
+<p>
+Im Hintergrund arbeitet dabei ein modernes kryptografisches Verfahren, das deutlich widerstandsfähiger gegen viele Betrugsversuche ist als ein herkömmliches Passwort.
+</p>
+
+</div>
+
+</section>
+
+<section>
+
+<h2>
+Die Vorteile von Passkeys
+</h2>
+
+<div class="card-grid">
+
+<div class="card">
+<h3>🔒 Höhere Sicherheit</h3>
+
+<p>
+Passkeys schützen besser vor vielen Angriffen auf Passwörter.
+</p>
+
+</div>
+
+<div class="card">
+<h3>📱 Einfache Anmeldung</h3>
+
+<p>
+Fingerabdruck oder Gesichtserkennung sind oft schneller als die Passworteingabe.
+</p>
+
+</div>
+
+<div class="card">
+<h3>🚫 Kein Passwort merken</h3>
+
+<p>
+Viele Passwörter müssen nicht mehr auswendig gelernt werden.
+</p>
+
+</div>
+
+<div class="card">
+<h3>🛡️ Schutz vor Phishing</h3>
+
+<p>
+Passkeys bieten einen zusätzlichen Schutz vor gefälschten Webseiten.
+</p>
+
+</div>
+
+</div>
+
+</section>
+
+<section>
+
+<h2>
+Passkeys beim Gerätewechsel
+</h2>
+
+<div class="card">
+
+<p>
+Viele Passkeys werden heute über Apple-, Google- oder Microsoft-Konten synchronisiert.
+</p>
+
+<br>
+
+<p>
+Dadurch können sie nach dem Anmelden auf einem neuen Gerät häufig automatisch wieder zur Verfügung stehen.
+</p>
+
+<br>
+
+<p>
+Trotzdem solltest Du vor einem Gerätewechsel prüfen:
+</p>
+
+<br>
+
+<ul>
+<li>Welche Konten nutzen bereits Passkeys?</li>
+<li>Funktioniert die Synchronisation?</li>
+<li>Gibt es Wiederherstellungsmöglichkeiten?</li>
+<li>Hast Du weiterhin Zugriff auf Dein Hauptkonto?</li>
+</ul>
+
+</div>
+
+</section>
+
+<section>
+
+<h2>
+Häufige Fragen
+</h2>
+
+<div class="card">
+
+<h3>
+Brauche ich eine Authenticator-App?
+</h3>
+
+<p>
+Nicht unbedingt. Viele Konten funktionieren auch ohne Authenticator-App. Wenn zusätzliche Sicherheit aktiviert wurde, ist sie jedoch häufig Bestandteil der Anmeldung.
+</p>
+
+<br>
+
+<h3>
+Was passiert bei Verlust meines Smartphones?
+</h3>
+
+<p>
+Dafür gibt es Wiederherstellungsmöglichkeiten und Wiederherstellungscodes. Diese sollten bereits eingerichtet und sicher aufbewahrt sein.
+</p>
+
+<br>
+
+<h3>
+Sind Passkeys wirklich sicher?
+</h3>
+
+<p>
+Ja. Passkeys gelten heute als eine der sichersten und gleichzeitig komfortabelsten Anmeldemethoden für Privatpersonen.
+</p>
+
+<br>
+
+<h3>
+Muss ich zwischen Passwortmanager und Authenticator wählen?
+</h3>
+
+<p>
+Nein. Viele Menschen nutzen beide Lösungen gemeinsam. Einige Programme wie Bitwarden können sogar Passwörter und Authenticator-Codes in einer Anwendung verwalten.
+</p>
+
+</div>
+
+</section>
+
+<section>
+
+<div class="remember">
+
+<h3>📌 Merke Dir</h3>
+
+<p>
+Wichtiger als die Wahl einer bestimmten App ist, dass Du auch nach einem Gerätewechsel noch Zugriff auf Deine Passwörter, Sicherheitscodes und Wiederherstellungsmöglichkeiten hast.
+</p>
+
+</div>
+
+</section>
+
+<section>
+
+<h2>
+Fazit
+</h2>
+
+<div class="card">
+
+<p>
+Passwörter allein reichen heute oft nicht mehr aus.
+</p>
+
+<br>
+
+<p>
+Zwei-Faktor-Authentifizierung und Passkeys erhöhen die Sicherheit erheblich und helfen dabei, wichtige Konten besser zu schützen.
+</p>
+
+<br>
+
+<p>
+Für den Gerätewechsel solltest Du insbesondere Folgendes beachten:
+</p>
+
+<br>
+
+<ul>
+<li>✅ Authenticator-Apps kennen</li>
+<li>✅ Wiederherstellungscodes aufbewahren</li>
+<li>✅ Passkeys mit einplanen</li>
+<li>✅ Altes Gerät nicht zu früh zurücksetzen</li>
+<li>✅ Zugriff auf Hauptkonten sicherstellen</li>
+</ul>
+
+<br>
+
+<p>
+Wer diese Punkte berücksichtigt, startet deutlich entspannter mit einem neuen Smartphone, Tablet oder Computer.
+</p>
+
+</div>
+
+</section>
+
+</main>
+
+<footer>
+
+<h3>Digitalbotschafter Pirmasenser Land</h3>
+
+<p>
+Digitale Hilfe verständlich erklärt.
+</p>
+
+<p>
+Sicher. Einfach. Persönlich.
+</p>
+
+</footer>
+
+</body>
+</html>
