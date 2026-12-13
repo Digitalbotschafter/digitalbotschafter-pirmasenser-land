@@ -1,0 +1,529 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>Passwortmanager verstehen und sicher nutzen</title>
+
+<style>
+
+:root{
+    --primary:#0F4C81;
+    --secondary:#1D70B8;
+    --accent:#D9A520;
+    --light:#F8F9FA;
+    --dark:#2D3748;
+}
+
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+}
+
+body{
+    font-family:'Segoe UI',sans-serif;
+    background:var(--light);
+    color:var(--dark);
+    line-height:1.7;
+}
+
+.hero{
+    background:linear-gradient(
+        135deg,
+        var(--primary),
+        var(--secondary)
+    );
+    color:white;
+    padding:2rem 1.5rem;
+}
+
+.container{
+    max-width:1200px;
+    margin:auto;
+}
+
+.chapter{
+    color:#FFD700;
+    text-transform:uppercase;
+    font-weight:bold;
+    letter-spacing:2px;
+    margin-bottom:1rem;
+}
+
+.hero h1{
+    font-size:clamp(2rem,6vw,4rem);
+    line-height:1.1;
+    max-width:800px;
+    margin-bottom:1rem;
+}
+
+.subtitle{
+    font-size:1.2rem;
+    opacity:0.95;
+}
+
+section{
+    padding:2rem;
+}
+
+h2{
+    color:var(--primary);
+    margin-bottom:1.5rem;
+    line-height:1.2;
+}
+
+.card-grid{
+    display:grid;
+    grid-template-columns:repeat(auto-fit,minmax(240px,1fr));
+    gap:1.5rem;
+}
+
+.card{
+    background:white;
+    padding:1.8rem;
+    border-radius:18px;
+    border:1px solid #E6E6E6;
+    box-shadow:0 8px 20px rgba(0,0,0,.06);
+}
+
+.card h3{
+    margin-bottom:1rem;
+}
+
+.tip{
+    background:#FFF7DD;
+    border-left:6px solid var(--accent);
+    padding:1rem;
+    border-radius:10px;
+}
+
+.remember{
+    background:#EAF5EE;
+    border-left:6px solid #2E7D32;
+    padding:1rem;
+    border-radius:10px;
+}
+
+footer{
+    background:white;
+    text-align:center;
+    padding:3rem;
+    margin-top:3rem;
+}
+
+a{
+    color:white;
+    text-decoration:none;
+}
+
+ul{
+    margin-left:1.5rem;
+}
+
+@media (max-width:768px){
+
+.hero{
+    padding:2rem 1.5rem;
+}
+
+.hero h1{
+    font-size:2rem;
+    line-height:1.15;
+}
+
+.chapter{
+    font-size:0.9rem;
+}
+
+section{
+    padding:2rem 1rem;
+}
+
+.card{
+    padding:1.2rem;
+}
+
+}
+
+</style>
+
+</head>
+
+<body>
+
+<header class="hero">
+
+<div class="container">
+
+<a href="../index.html">
+← Zur Übersicht
+</a>
+
+<p class="chapter">
+Digitale Vorsorge
+</p>
+
+<h1>
+Passwortmanager verstehen und sicher nutzen
+</h1>
+
+<p class="subtitle">
+KeePass, Bitwarden und LessPass im Überblick
+</p>
+
+</div>
+
+</header>
+
+<main class="container">
+
+<section>
+
+<h2>
+Warum Passwortmanager sinnvoll sein können
+</h2>
+
+<div class="card">
+
+<p>
+Viele Menschen besitzen heute dutzende Benutzerkonten:
+E-Mail, Online-Banking, soziale Netzwerke, Streaming-Dienste,
+Cloudspeicher, Messenger und vieles mehr.
+</p>
+
+<br>
+
+<p>
+Für jedes Konto sollte eigentlich ein eigenes Passwort verwendet werden.
+Das führt schnell zu einer Herausforderung:
+</p>
+
+<br>
+
+<ul>
+<li>Passwörter merken</li>
+<li>Passwörter sicher aufbewahren</li>
+<li>Passwörter wiederfinden</li>
+<li>Passwörter regelmäßig ändern</li>
+</ul>
+
+<br>
+
+<p>
+Passwortmanager helfen dabei, den Überblick über diese Zugangsdaten zu behalten.
+</p>
+
+</div>
+
+</section>
+
+<section>
+
+<h2>
+Welche Möglichkeiten gibt es?
+</h2>
+
+<div class="card-grid">
+
+<div class="card">
+<h3>🔑 KeePass</h3>
+
+<p>
+KeePass speichert alle Passwörter in einer verschlüsselten Datei.
+</p>
+
+<br>
+
+<p>
+Die Datei liegt normalerweise auf dem eigenen Computer oder einem selbst gewählten Speicherort.
+</p>
+
+<br>
+
+<p>
+Viele Menschen schätzen KeePass, weil sie die vollständige Kontrolle über ihre Daten behalten.
+</p>
+</div>
+
+<div class="card">
+<h3>☁️ Bitwarden</h3>
+
+<p>
+Bitwarden synchronisiert Passwörter über mehrere Geräte hinweg.
+</p>
+
+<br>
+
+<p>
+Dadurch stehen die Zugangsdaten auf Smartphone, Tablet und Computer zur Verfügung.
+</p>
+
+<br>
+
+<p>
+Besonders praktisch ist dies für Menschen, die mehrere Geräte nutzen.
+</p>
+</div>
+
+<div class="card">
+<h3>🧠 LessPass</h3>
+
+<p>
+LessPass verfolgt einen anderen Ansatz.
+</p>
+
+<br>
+
+<p>
+Passwörter werden nicht gespeichert, sondern aus einem geheimen Hauptwort und dem Namen eines Dienstes berechnet.
+</p>
+
+<br>
+
+<p>
+Dadurch entsteht für jeden Dienst ein eigenes Passwort.
+</p>
+</div>
+
+</div>
+
+</section>
+
+<section>
+
+<h2>
+KeePass – Die lokale Lösung
+</h2>
+
+<div class="card">
+
+<p>
+KeePass ist besonders beliebt bei Menschen, die ihre Daten unter eigener Kontrolle behalten möchten.
+</p>
+
+<br>
+
+<ul>
+<li>✅ Passwörter bleiben in einer eigenen Datei</li>
+<li>✅ Keine verpflichtende Cloud</li>
+<li>✅ Kostenlos nutzbar</li>
+<li>✅ Viele Erweiterungen verfügbar</li>
+</ul>
+
+<br>
+
+<p>
+Wichtig ist allerdings, die KeePass-Datei selbst zu sichern. Geht sie verloren, sind auch die gespeicherten Passwörter verloren.
+</p>
+
+</div>
+
+</section>
+
+<section>
+
+<h2>
+Bitwarden – Die komfortable Lösung
+</h2>
+
+<div class="card">
+
+<p>
+Bitwarden ist besonders praktisch, wenn mehrere Geräte genutzt werden.
+</p>
+
+<br>
+
+<ul>
+<li>✅ Smartphone, Tablet und PC</li>
+<li>✅ Automatische Synchronisation</li>
+<li>✅ Passwörter überall verfügbar</li>
+<li>✅ Browser-Erweiterungen verfügbar</li>
+</ul>
+
+<br>
+
+<p>
+Wer häufig zwischen Geräten wechselt, profitiert von der einfachen Synchronisation.
+</p>
+
+</div>
+
+</section>
+
+<section>
+
+<h2>
+LessPass – Ein anderer Ansatz
+</h2>
+
+<div class="card">
+
+<p>
+LessPass speichert keine Passwortdatenbank.
+</p>
+
+<br>
+
+<p>
+Stattdessen wird aus folgenden Bestandteilen ein Passwort berechnet:
+</p>
+
+<br>
+
+<ul>
+<li>Geheimes Hauptwort</li>
+<li>Name des Dienstes</li>
+<li>Benutzername</li>
+</ul>
+
+<br>
+
+<p>
+Der große Vorteil: Es muss keine Passwortdatei verwaltet werden.
+</p>
+
+<br>
+
+<p>
+Der Nachteil: Das Hauptwort darf niemals vergessen werden.
+</p>
+
+</div>
+
+</section>
+
+<section>
+
+<h2>
+Welche Lösung passt zu mir?
+</h2>
+
+<div class="card-grid">
+
+<div class="card">
+<h3>🔐 KeePass</h3>
+<p>
+Ideal für Menschen, die ihre Daten lokal speichern möchten.
+</p>
+</div>
+
+<div class="card">
+<h3>☁️ Bitwarden</h3>
+<p>
+Ideal für Menschen mit mehreren Geräten.
+</p>
+</div>
+
+<div class="card">
+<h3>🧠 LessPass</h3>
+<p>
+Ideal für Menschen, die keine Passwortdatenbank verwalten möchten.
+</p>
+</div>
+
+</div>
+
+</section>
+
+<section>
+
+<h2>
+Was Passwortmanager nicht ersetzen
+</h2>
+
+<div class="remember">
+
+<h3>📌 Merke Dir</h3>
+
+<p>
+Ein Passwortmanager ersetzt nicht:
+</p>
+
+<br>
+
+<ul>
+<li>eine aktuelle E-Mail-Adresse</li>
+<li>einen Wiederherstellungsweg</li>
+<li>eine Datensicherung</li>
+<li>gesunden Menschenverstand bei Betrugsversuchen</li>
+</ul>
+
+</div>
+
+</section>
+
+<section>
+
+<h2>
+Praktische Empfehlung
+</h2>
+
+<div class="tip">
+
+<h3>💡 Mein Tipp</h3>
+
+<p>
+Die beste Lösung ist diejenige, die Du langfristig verwendest.
+</p>
+
+<br>
+
+<p>
+Ein perfekter Passwortmanager hilft nicht, wenn Du ihn nach wenigen Wochen wieder aufgibst.
+</p>
+
+<br>
+
+<p>
+Wichtiger als die Wahl des Produkts ist eine zuverlässige Strategie für den Umgang mit Zugangsdaten.
+</p>
+
+</div>
+
+</section>
+
+<section>
+
+<h2>
+Fazit
+</h2>
+
+<p>
+Passwortmanager helfen dabei, den Überblick über wichtige Zugangsdaten zu behalten.
+</p>
+
+<br>
+
+<p>
+KeePass, Bitwarden und LessPass verfolgen unterschiedliche Ansätze und richten sich an unterschiedliche Bedürfnisse.
+</p>
+
+<br>
+
+<p>
+Egal für welche Lösung Du Dich entscheidest: Das Ziel bleibt immer dasselbe – auch in einigen Jahren noch sicher und zuverlässig an die eigenen Konten zu gelangen.
+</p>
+
+</section>
+
+</main>
+
+<footer>
+
+<h3>Digitalbotschafter Pirmasenser Land</h3>
+
+<p>
+Digitale Hilfe verständlich erklärt.
+</p>
+
+<p>
+Sicher. Einfach. Persönlich.
+</p>
+
+</footer>
+
+</body>
+</html>
