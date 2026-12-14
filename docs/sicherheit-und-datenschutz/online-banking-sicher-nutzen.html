@@ -1,0 +1,875 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>Online-Banking sicher nutzen</title>
+
+<meta
+  name="description"
+  content="Online-Banking verständlich erklärt: Banking-App, TAN-Verfahren, sichere Freigaben und Schutz vor Betrugsversuchen."
+>
+
+<style>
+
+:root{
+    --primary:#0F4C81;
+    --secondary:#1D70B8;
+    --accent:#D9A520;
+    --light:#F8F9FA;
+    --dark:#2D3748;
+    --paper:#FFFFFF;
+    --safe:#EAF5EE;
+    --warning:#FFF7DD;
+    --danger:#FDECEC;
+    --border:#E3E8EE;
+}
+
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+}
+
+html{
+    scroll-behavior:smooth;
+}
+
+body{
+    font-family:'Segoe UI',system-ui,-apple-system,sans-serif;
+    background:var(--light);
+    color:var(--dark);
+    line-height:1.7;
+}
+
+.hero{
+    background:linear-gradient(
+        135deg,
+        var(--primary),
+        var(--secondary)
+    );
+    color:white;
+    padding:2.5rem 1.5rem;
+}
+
+.container{
+    max-width:1200px;
+    margin:auto;
+}
+
+.back-link{
+    display:inline-block;
+    margin-bottom:1.5rem;
+    color:white;
+    font-weight:700;
+    text-decoration-color:#FFD700;
+    text-underline-offset:4px;
+}
+
+.chapter{
+    color:#FFD700;
+    text-transform:uppercase;
+    font-weight:bold;
+    letter-spacing:2px;
+    margin-bottom:1rem;
+}
+
+.hero h1{
+    max-width:900px;
+    margin-bottom:1rem;
+    font-size:clamp(2rem,6vw,4rem);
+    line-height:1.1;
+}
+
+.subtitle{
+    max-width:850px;
+    font-size:1.2rem;
+    opacity:0.95;
+}
+
+section{
+    padding:2rem;
+}
+
+h2{
+    margin-bottom:1.5rem;
+    color:var(--primary);
+    line-height:1.2;
+}
+
+h3{
+    line-height:1.3;
+}
+
+p + p{
+    margin-top:1rem;
+}
+
+ul,
+ol{
+    margin-top:1rem;
+    margin-left:1.5rem;
+}
+
+li + li{
+    margin-top:0.45rem;
+}
+
+.card-grid{
+    display:grid;
+    grid-template-columns:repeat(auto-fit,minmax(240px,1fr));
+    gap:1.5rem;
+}
+
+.card{
+    background:var(--paper);
+    padding:1.8rem;
+    border:1px solid var(--border);
+    border-radius:18px;
+    box-shadow:0 8px 20px rgba(0,0,0,.06);
+}
+
+.card h3{
+    margin-bottom:1rem;
+    color:var(--primary);
+}
+
+.tip,
+.remember,
+.security,
+.warning{
+    padding:1.3rem;
+    border-radius:10px;
+}
+
+.tip{
+    background:var(--warning);
+    border-left:6px solid var(--accent);
+}
+
+.remember{
+    background:var(--safe);
+    border-left:6px solid #2E7D32;
+}
+
+.security{
+    background:var(--danger);
+    border-left:6px solid #B42318;
+}
+
+.warning{
+    background:#EEF5FC;
+    border-left:6px solid var(--secondary);
+}
+
+.tip h3,
+.remember h3,
+.security h3,
+.warning h3{
+    margin-bottom:0.7rem;
+}
+
+.checklist{
+    list-style:none;
+    margin-left:0;
+}
+
+.checklist li{
+    position:relative;
+    padding-left:2rem;
+}
+
+.checklist li::before{
+    content:"☐";
+    position:absolute;
+    left:0;
+    color:var(--primary);
+    font-weight:bold;
+}
+
+.source-list a{
+    color:var(--primary);
+    font-weight:700;
+    text-underline-offset:3px;
+}
+
+footer{
+    margin-top:3rem;
+    padding:3rem 1rem;
+    background:white;
+    text-align:center;
+}
+
+footer p{
+    margin-top:0.4rem;
+}
+
+@media (max-width:768px){
+
+    .hero{
+        padding:2rem 1.5rem;
+    }
+
+    .hero h1{
+        font-size:2rem;
+        line-height:1.15;
+    }
+
+    .chapter{
+        font-size:0.9rem;
+    }
+
+    section{
+        padding:2rem 1rem;
+    }
+
+    .card{
+        padding:1.25rem;
+    }
+}
+
+</style>
+</head>
+
+<body>
+
+<header class="hero">
+<div class="container">
+
+<a class="back-link" href="../index.html">
+← Zur Übersicht
+</a>
+
+<p class="chapter">
+Sicherheit und Datenschutz
+</p>
+
+<h1>
+Online-Banking sicher nutzen
+</h1>
+
+<p class="subtitle">
+Banking-App, TAN-Verfahren und Schutz vor Betrugsversuchen verständlich erklärt
+</p>
+
+</div>
+</header>
+
+<main class="container">
+
+<section>
+
+<h2>
+Was bedeutet Online-Banking?
+</h2>
+
+<div class="card">
+
+<p>
+Beim Online-Banking erledigst Du Bankgeschäfte über einen Computer,
+ein Smartphone oder ein Tablet.
+</p>
+
+<p>
+Dazu gehören beispielsweise:
+</p>
+
+<ul>
+<li>Kontostand prüfen</li>
+<li>Umsätze kontrollieren</li>
+<li>Überweisungen ausführen</li>
+<li>Daueraufträge verwalten</li>
+<li>Nachrichten der Bank lesen</li>
+<li>Kreditkartenabrechnungen kontrollieren</li>
+</ul>
+
+<p>
+Online-Banking ist bequem. Gleichzeitig werden dort besonders sensible
+Informationen verarbeitet. Deshalb gelten zusätzliche Sicherheitsregeln.
+</p>
+
+</div>
+
+</section>
+
+<section>
+
+<h2>
+Banking-App und Freigabe-App unterscheiden
+</h2>
+
+<div class="card-grid">
+
+<div class="card">
+
+<h3>🏦 Banking-App</h3>
+
+<p>
+In der Banking-App verwaltest Du Deine Bankgeschäfte.
+</p>
+
+<ul>
+<li>Kontostände ansehen</li>
+<li>Umsätze prüfen</li>
+<li>Überweisungen vorbereiten</li>
+<li>Daueraufträge verwalten</li>
+<li>Mitteilungen der Bank lesen</li>
+</ul>
+
+</div>
+
+<div class="card">
+
+<h3>✅ Freigabe- oder TAN-App</h3>
+
+<p>
+Mit einer Freigabe-App bestätigst Du sicherheitsrelevante Vorgänge.
+</p>
+
+<ul>
+<li>Überweisungen freigeben</li>
+<li>Anmeldungen bestätigen</li>
+<li>Änderungen autorisieren</li>
+<li>Online-Zahlungen bestätigen</li>
+</ul>
+
+</div>
+
+</div>
+
+</section>
+
+<section>
+
+<div class="warning">
+
+<h3>ℹ️ Je nach Bank unterschiedlich</h3>
+
+<p>
+Manche Banken verwenden zwei getrennte Apps. Bei anderen Banken sind
+Banking und Freigabe in einer Anwendung zusammengefasst.
+</p>
+
+<p>
+Auch die Bezeichnungen unterscheiden sich. Deshalb solltest Du wissen,
+welche Apps und welches Freigabe-Verfahren Deine Bank verwendet.
+</p>
+
+</div>
+
+</section>
+
+<section>
+
+<h2>
+Die häufigsten TAN- und Freigabe-Verfahren
+</h2>
+
+<div class="card-grid">
+
+<div class="card">
+
+<h3>📱 pushTAN oder AppTAN</h3>
+
+<p>
+Der Auftrag wird in einer besonderen App angezeigt und dort bestätigt.
+</p>
+
+<p>
+Vor der Freigabe solltest Du den Betrag und den Empfänger sorgfältig kontrollieren.
+</p>
+
+</div>
+
+<div class="card">
+
+<h3>📷 photoTAN oder QR-TAN</h3>
+
+<p>
+Ein Bild- oder QR-Code wird von einer App oder einem zusätzlichen Lesegerät ausgewertet.
+</p>
+
+<p>
+Anschließend wird die Transaktion bestätigt oder eine TAN erzeugt.
+</p>
+
+</div>
+
+<div class="card">
+
+<h3>💳 chipTAN</h3>
+
+<p>
+Die TAN wird mit der Bankkarte und einem separaten TAN-Generator erzeugt.
+</p>
+
+<p>
+Der TAN-Generator ist nicht mit dem Internet verbunden.
+</p>
+
+</div>
+
+<div class="card">
+
+<h3>✉️ SMS-TAN</h3>
+
+<p>
+Ein Sicherheitscode wird per SMS versendet.
+</p>
+
+<p>
+Nicht jede Bank bietet dieses Verfahren noch an.
+</p>
+
+</div>
+
+</div>
+
+</section>
+
+<section>
+
+<div class="remember">
+
+<h3>📌 Merke Dir</h3>
+
+<p>
+Eine TAN oder Freigabe ist keine allgemeine Sicherheitsnummer.
+Sie bestätigt in der Regel einen konkreten Vorgang.
+</p>
+
+<p>
+Kontrolliere deshalb immer, was Du gerade freigibst.
+</p>
+
+</div>
+
+</section>
+
+<section>
+
+<h2>
+Vor jeder Freigabe genau hinsehen
+</h2>
+
+<div class="card">
+
+<p>
+Eine Freigabe sollte niemals einfach bestätigt werden, nur weil gerade
+eine Nachricht oder eine Aufforderung auf dem Smartphone erscheint.
+</p>
+
+<p>
+Prüfe vor der Bestätigung:
+</p>
+
+<ul>
+<li>Stimmt der angezeigte Betrag?</li>
+<li>Stimmt der Empfänger?</li>
+<li>Hast Du diesen Auftrag selbst ausgelöst?</li>
+<li>Passt der Vorgang zu dem, was Du gerade tun möchtest?</li>
+</ul>
+
+<p>
+Wenn eine Angabe nicht stimmt oder Du keinen Auftrag ausgelöst hast,
+darfst Du die Freigabe nicht bestätigen.
+</p>
+
+</div>
+
+</section>
+
+<section>
+
+<div class="security">
+
+<h3>🛡️ Sicherheitshinweis</h3>
+
+<p>
+Gib Zugangsdaten, PIN, TAN und Freigabecodes niemals am Telefon,
+per E-Mail, in einer SMS oder in einer Messenger-Nachricht weiter.
+</p>
+
+<p>
+Auch angebliche Mitarbeiter einer Bank, Polizei, Behörde oder eines
+technischen Kundendienstes dürfen Dich nicht zu einer solchen Weitergabe drängen.
+</p>
+
+<p>
+Kontaktiere Deine Bank bei Unsicherheit ausschließlich über eine Dir
+bereits bekannte Telefonnummer oder über die offizielle Internetseite.
+</p>
+
+</div>
+
+</section>
+
+<section>
+
+<h2>
+Banking-Apps sicher installieren
+</h2>
+
+<div class="card">
+
+<p>
+Installiere Banking-Apps und Freigabe-Apps nur aus vertrauenswürdigen Quellen.
+</p>
+
+<ul>
+<li>offizieller App-Store des Smartphones</li>
+<li>offizielle Internetseite Deiner Bank</li>
+<li>direkter Hinweis innerhalb des bestehenden Online-Bankings</li>
+</ul>
+
+<p>
+Installiere keine Banking-App über einen Link aus einer unerwarteten
+E-Mail, SMS oder Messenger-Nachricht.
+</p>
+
+</div>
+
+</section>
+
+<section>
+
+<div class="tip">
+
+<h3>💡 Mein Tipp</h3>
+
+<p>
+Suche die Internetseite Deiner Bank selbst über ein gespeichertes Lesezeichen
+oder gib die bekannte Internetadresse direkt in den Browser ein.
+</p>
+
+<p>
+So verringerst Du das Risiko, auf eine täuschend echt aussehende
+Betrugsseite zu gelangen.
+</p>
+
+</div>
+
+</section>
+
+<section>
+
+<h2>
+Smartphone und Banking-App aktuell halten
+</h2>
+
+<div class="card-grid">
+
+<div class="card">
+
+<h3>🔄 Systemupdates</h3>
+
+<p>
+Installiere verfügbare Sicherheits- und Systemupdates für Dein Smartphone.
+</p>
+
+</div>
+
+<div class="card">
+
+<h3>📲 App-Updates</h3>
+
+<p>
+Nutze möglichst die aktuelle Version Deiner Banking- und Freigabe-App.
+</p>
+
+</div>
+
+<div class="card">
+
+<h3>🔒 Gerätesperre</h3>
+
+<p>
+Schütze Dein Smartphone mit PIN, Fingerabdruck oder einer anderen sicheren Sperre.
+</p>
+
+</div>
+
+<div class="card">
+
+<h3>📡 Sichere Verbindung</h3>
+
+<p>
+Vermeide sensible Bankgeschäfte über fremde oder unbekannte öffentliche WLAN-Netze.
+</p>
+
+</div>
+
+</div>
+
+</section>
+
+<section>
+
+<h2>
+Vorsicht vor falschen Banknachrichten
+</h2>
+
+<div class="card">
+
+<p>
+Betrugsnachrichten versuchen häufig, Zeitdruck oder Angst zu erzeugen.
+</p>
+
+<p>
+Typische Aussagen sind beispielsweise:
+</p>
+
+<ul>
+<li>„Ihr Konto wird gesperrt.“</li>
+<li>„Bestätigen Sie sofort Ihre Daten.“</li>
+<li>„Eine verdächtige Zahlung muss storniert werden.“</li>
+<li>„Ihre Banking-App muss neu aktiviert werden.“</li>
+<li>„Rufen Sie sofort diese Telefonnummer an.“</li>
+</ul>
+
+<p>
+Klicke in solchen Nachrichten nicht auf Links und öffne keine unbekannten Anhänge.
+</p>
+
+</div>
+
+</section>
+
+<section>
+
+<div class="remember">
+
+<h3>📌 Merke Dir</h3>
+
+<p>
+Zeitdruck ist ein häufiges Warnzeichen.
+</p>
+
+<p>
+Eine echte Sicherheitsprüfung darf immer unterbrochen werden.
+Du kannst anschließend selbst über die offizielle Telefonnummer Kontakt zu Deiner Bank aufnehmen.
+</p>
+
+</div>
+
+</section>
+
+<section>
+
+<h2>
+Weitere digitale Finanzdienste
+</h2>
+
+<div class="card-grid">
+
+<div class="card">
+
+<h3>💰 PayPal und Zahlungsdienste</h3>
+
+<p>
+Schütze auch Zahlungsdienste mit einem starken Passwort und einer zusätzlichen Sicherheitsstufe.
+</p>
+
+</div>
+
+<div class="card">
+
+<h3>💳 Kreditkarten-Apps</h3>
+
+<p>
+Kreditkartenanbieter verwenden häufig eigene Apps oder Freigabe-Verfahren.
+</p>
+
+</div>
+
+<div class="card">
+
+<h3>📈 Depot-Apps</h3>
+
+<p>
+Auch Wertpapierdepots benötigen besonders geschützte Zugangsdaten und Freigaben.
+</p>
+
+</div>
+
+<div class="card">
+
+<h3>📲 Digitale Geldbörsen</h3>
+
+<p>
+Kontrolliere regelmäßig, welche Karten und Zahlungsdienste in Deiner digitalen Wallet hinterlegt sind.
+</p>
+
+</div>
+
+</div>
+
+</section>
+
+<section>
+
+<h2>
+Kontobewegungen regelmäßig kontrollieren
+</h2>
+
+<div class="card">
+
+<p>
+Kontrolliere Deine Umsätze regelmäßig.
+</p>
+
+<p>
+So erkennst Du unbekannte Abbuchungen oder ungewöhnliche Vorgänge schneller.
+</p>
+
+<p>
+Wenn Du eine Zahlung nicht zuordnen kannst, solltest Du Dich zeitnah
+über die offiziellen Kontaktwege an Deine Bank wenden.
+</p>
+
+</div>
+
+</section>
+
+<section>
+
+<h2>
+Was tun, wenn etwas passiert ist?
+</h2>
+
+<div class="card">
+
+<p>
+Wenn Du Zugangsdaten auf einer verdächtigen Seite eingegeben,
+eine unbekannte Freigabe bestätigt oder eine fremde Abbuchung entdeckt hast:
+</p>
+
+<ol>
+<li>Beende den Kontakt mit der verdächtigen Person.</li>
+<li>Nutze keine Links oder Telefonnummern aus der verdächtigen Nachricht.</li>
+<li>Kontaktiere Deine Bank über die offizielle Telefonnummer.</li>
+<li>Lass den Zugang oder betroffene Karten bei Bedarf sperren.</li>
+<li>Ändere gefährdete Zugangsdaten über den offiziellen Weg.</li>
+<li>Dokumentiere Nachrichten, Uhrzeiten und auffällige Vorgänge.</li>
+</ol>
+
+</div>
+
+</section>
+
+<section>
+
+<h2>
+Dein Sicherheits-Check fürs Online-Banking
+</h2>
+
+<div class="card">
+
+<ul class="checklist">
+<li>Ich kenne meine Banking-App und mein Freigabe-Verfahren.</li>
+<li>Ich installiere Apps nur aus offiziellen Quellen.</li>
+<li>Mein Smartphone und meine Apps sind aktuell.</li>
+<li>Mein Smartphone besitzt eine sichere Bildschirmsperre.</li>
+<li>Ich kontrolliere Betrag und Empfänger vor jeder Freigabe.</li>
+<li>Ich gebe PIN, TAN und Freigabecodes niemals weiter.</li>
+<li>Ich klicke nicht auf Banklinks in unerwarteten Nachrichten.</li>
+<li>Ich kenne die offizielle Telefonnummer meiner Bank.</li>
+<li>Ich kontrolliere meine Kontobewegungen regelmäßig.</li>
+<li>Ich weiß, was ich bei einem Betrugsverdacht tun muss.</li>
+</ul>
+
+</div>
+
+</section>
+
+<section>
+
+<h2>
+Fazit
+</h2>
+
+<div class="card">
+
+<p>
+Online-Banking kann sicher und bequem sein, wenn einige Grundregeln beachtet werden.
+</p>
+
+<p>
+Besonders wichtig sind offizielle Apps, aktuelle Software, eine sichere Gerätesperre
+und die sorgfältige Kontrolle jeder Freigabe.
+</p>
+
+<p>
+Lass Dich nicht unter Druck setzen und gib niemals vertrauliche Zugangsdaten
+oder Freigabecodes an andere Personen weiter.
+</p>
+
+<p>
+Wenn Dir ein Vorgang ungewöhnlich vorkommt, brich ihn ab und kontaktiere Deine Bank
+über einen bekannten offiziellen Weg.
+</p>
+
+</div>
+
+</section>
+
+<section>
+
+<h2>
+Offizielle weiterführende Informationen
+</h2>
+
+<div class="card source-list">
+
+<ul>
+<li>
+<a
+  href="https://www.bsi.bund.de/DE/Themen/Verbraucherinnen-und-Verbraucher/Informationen-und-Empfehlungen/Online-Banking-Online-Shopping-und-mobil-bezahlen/Online-Banking/Mobile-Banking/mobile-banking_node.html"
+  target="_blank"
+  rel="noopener noreferrer">
+  BSI: Mobile Banking
+</a>
+</li>
+
+<li>
+<a
+  href="https://www.bsi.bund.de/DE/Themen/Verbraucherinnen-und-Verbraucher/Informationen-und-Empfehlungen/Online-Banking-Online-Shopping-und-mobil-bezahlen/Online-Banking/TAN-Verfahren/tan-verfahren_node.html"
+  target="_blank"
+  rel="noopener noreferrer">
+  BSI: TAN-Verfahren
+</a>
+</li>
+
+<li>
+<a
+  href="https://www.bsi.bund.de/DE/Themen/Verbraucherinnen-und-Verbraucher/Informationen-und-Empfehlungen/Online-Banking-Online-Shopping-und-mobil-bezahlen/Online-Banking/Sicherheitsmassnahmen/sicherheitsmassnahmen.html"
+  target="_blank"
+  rel="noopener noreferrer">
+  BSI: Sicherheitsmaßnahmen beim Online-Banking
+</a>
+</li>
+</ul>
+
+</div>
+
+</section>
+
+</main>
+
+<footer>
+
+<h3>Digitalbotschafter Pirmasenser Land</h3>
+
+<p>
+Digitale Hilfe verständlich erklärt.
+</p>
+
+<p>
+Sicher. Einfach. Persönlich.
+</p>
+
+</footer>
+
+</body>
+</html>
