@@ -1,0 +1,1084 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>Der Digitale Führerschein ist da</title>
+
+<meta
+  name="description"
+  content="So fügst Du Deinen Digitalen Führerschein zur i-Kfz-App hinzu. Verständlich erklärt mit Voraussetzungen, Einrichtung, Gültigkeit und wichtigen Hinweisen."
+>
+
+<style>
+
+:root{
+    --primary:#0F4C81;
+    --secondary:#1D70B8;
+    --accent:#D9A520;
+    --light:#F8F9FA;
+    --dark:#2D3748;
+    --paper:#FFFFFF;
+    --safe:#EAF5EE;
+    --tip:#FFF7DD;
+    --warning:#FDECEC;
+    --info:#EEF5FC;
+    --border:#E3E8EE;
+}
+
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+}
+
+html{
+    scroll-behavior:smooth;
+}
+
+body{
+    font-family:'Segoe UI',system-ui,-apple-system,sans-serif;
+    background:var(--light);
+    color:var(--dark);
+    line-height:1.7;
+}
+
+.hero{
+    padding:2.5rem 1.5rem;
+    color:white;
+    background:linear-gradient(
+        135deg,
+        var(--primary),
+        var(--secondary)
+    );
+}
+
+.container{
+    max-width:1200px;
+    margin:auto;
+}
+
+.back-link{
+    display:inline-block;
+    margin-bottom:1.5rem;
+    color:white;
+    font-weight:700;
+    text-decoration-color:#FFD700;
+    text-underline-offset:4px;
+}
+
+.chapter{
+    margin-bottom:1rem;
+    color:#FFD700;
+    font-weight:bold;
+    letter-spacing:2px;
+    text-transform:uppercase;
+}
+
+.hero h1{
+    max-width:900px;
+    margin-bottom:1rem;
+    font-size:clamp(2rem,6vw,4rem);
+    line-height:1.1;
+}
+
+.subtitle{
+    max-width:850px;
+    font-size:1.2rem;
+    opacity:0.95;
+}
+
+.article-date{
+    margin-top:1.2rem;
+    font-size:0.95rem;
+    opacity:0.9;
+}
+
+section{
+    padding:2rem;
+}
+
+h2{
+    margin-bottom:1.5rem;
+    color:var(--primary);
+    line-height:1.2;
+}
+
+h3{
+    line-height:1.3;
+}
+
+p + p{
+    margin-top:1rem;
+}
+
+ul,
+ol{
+    margin-top:1rem;
+    margin-left:1.5rem;
+}
+
+li + li{
+    margin-top:0.5rem;
+}
+
+.card-grid{
+    display:grid;
+    grid-template-columns:repeat(auto-fit,minmax(240px,1fr));
+    gap:1.5rem;
+}
+
+.card{
+    padding:1.8rem;
+    background:var(--paper);
+    border:1px solid var(--border);
+    border-radius:18px;
+    box-shadow:0 8px 20px rgba(0,0,0,.06);
+}
+
+.card h3{
+    margin-bottom:1rem;
+    color:var(--primary);
+}
+
+.experience,
+.tip,
+.remember,
+.security,
+.info-box{
+    padding:1.3rem;
+    border-radius:10px;
+}
+
+.experience{
+    background:var(--info);
+    border-left:6px solid var(--secondary);
+}
+
+.tip{
+    background:var(--tip);
+    border-left:6px solid var(--accent);
+}
+
+.remember{
+    background:var(--safe);
+    border-left:6px solid #2E7D32;
+}
+
+.security{
+    background:var(--warning);
+    border-left:6px solid #B42318;
+}
+
+.info-box{
+    background:var(--info);
+    border-left:6px solid var(--secondary);
+}
+
+.experience h3,
+.tip h3,
+.remember h3,
+.security h3,
+.info-box h3{
+    margin-bottom:0.7rem;
+}
+
+.step-list{
+    display:grid;
+    gap:1.2rem;
+}
+
+.step{
+    display:flex;
+    gap:1rem;
+    align-items:flex-start;
+    padding:1.5rem;
+    background:var(--paper);
+    border:1px solid var(--border);
+    border-radius:16px;
+    box-shadow:0 6px 16px rgba(0,0,0,.05);
+}
+
+.step-number{
+    display:grid;
+    flex:0 0 42px;
+    width:42px;
+    height:42px;
+    place-items:center;
+    color:white;
+    background:var(--primary);
+    border-radius:50%;
+    font-weight:800;
+}
+
+.step-content{
+    flex:1;
+}
+
+.step-content h3{
+    margin-bottom:0.4rem;
+    color:var(--primary);
+}
+
+.checklist{
+    margin-left:0;
+    list-style:none;
+}
+
+.checklist li{
+    position:relative;
+    padding-left:2rem;
+}
+
+.checklist li::before{
+    content:"☐";
+    position:absolute;
+    left:0;
+    color:var(--primary);
+    font-weight:bold;
+}
+
+.faq details{
+    padding:1rem 0;
+    border-bottom:1px solid var(--border);
+}
+
+.faq details:last-child{
+    border-bottom:0;
+}
+
+.faq summary{
+    color:var(--primary);
+    font-weight:700;
+    cursor:pointer;
+}
+
+.faq details p{
+    margin-top:0.8rem;
+}
+
+.source-list a{
+    color:var(--primary);
+    font-weight:700;
+    text-underline-offset:3px;
+}
+
+footer{
+    margin-top:3rem;
+    padding:3rem 1rem;
+    background:white;
+    text-align:center;
+}
+
+footer p{
+    margin-top:0.4rem;
+}
+
+@media (max-width:768px){
+
+    .hero{
+        padding:2rem 1.5rem;
+    }
+
+    .hero h1{
+        font-size:2rem;
+        line-height:1.15;
+    }
+
+    .chapter{
+        font-size:0.9rem;
+    }
+
+    section{
+        padding:2rem 1rem;
+    }
+
+    .card{
+        padding:1.25rem;
+    }
+
+    .step{
+        gap:0.8rem;
+        padding:1.2rem;
+    }
+
+    .step-number{
+        flex-basis:36px;
+        width:36px;
+        height:36px;
+    }
+}
+
+</style>
+</head>
+
+<body>
+
+<header class="hero">
+<div class="container">
+
+<a class="back-link" href="../index.html">
+← Zur Übersicht
+</a>
+
+<p class="chapter">
+Digitale Behördendienste
+</p>
+
+<h1>
+Der Digitale Führerschein ist da
+</h1>
+
+<p class="subtitle">
+So kommt Deine Fahrerlaubnis in die offizielle i-Kfz-App
+</p>
+
+<p class="article-date">
+Stand: 15. Dezember 2026
+</p>
+
+</div>
+</header>
+
+<main class="container">
+
+<section>
+
+<h2>
+Meine erste Erfahrung
+</h2>
+
+<div class="experience">
+
+<h3>📱 Heute selbst ausprobiert</h3>
+
+<p>
+Am 15. Dezember 2026 konnte ich meinen eigenen Führerschein bereits
+zur offiziellen i-Kfz-App hinzufügen.
+</p>
+
+<p>
+Zunächst wurde mir die neue Funktion allerdings noch nicht angezeigt.
+Erst nachdem ich die i-Kfz-App aktualisiert hatte, konnte ich den
+Digitalen Führerschein einrichten.
+</p>
+
+<p>
+Die eigentliche Einrichtung hat anschließend funktioniert.
+In diesem Beitrag zeige ich Dir, was Du dafür benötigst und worauf
+Du bei der Nutzung achten solltest.
+</p>
+
+</div>
+
+</section>
+
+<section>
+
+<h2>
+Was ist der Digitale Führerschein?
+</h2>
+
+<div class="card">
+
+<p>
+Der Digitale Führerschein ist ein amtlicher Nachweis Deiner Fahrerlaubnis
+auf dem Smartphone.
+</p>
+
+<p>
+Er wird in der offiziellen i-Kfz-App gespeichert. In derselben App
+können auch Digitale Fahrzeugscheine verwaltet werden.
+</p>
+
+<p>
+Die Nutzung ist freiwillig und kostenlos. Dein bisheriger
+Kartenführerschein bleibt weiterhin gültig.
+</p>
+
+</div>
+
+</section>
+
+<section>
+
+<h2>
+Was der Digitale Führerschein kann</h2>
+
+<div class="card-grid">
+
+<div class="card">
+
+<h3>📱 Auf dem Smartphone</h3>
+
+<p>
+Deine Fahrerlaubnis kann in der i-Kfz-App angezeigt werden.
+</p>
+
+</div>
+
+<div class="card">
+
+<h3>🇩🇪 In Deutschland</h3>
+
+<p>
+Der Digitale Führerschein kann zunächst bei Kontrollen innerhalb
+Deutschlands verwendet werden.
+</p>
+
+</div>
+
+<div class="card">
+
+<h3>🪪 Mit Ausweisdokument</h3>
+
+<p>
+Beim Vorzeigen benötigst Du derzeit zusätzlich Deinen Personalausweis
+oder Reisepass.
+</p>
+
+</div>
+
+<div class="card">
+
+<h3>🔒 Geschützt</h3>
+
+<p>
+Der Zugriff ist über die Gerätesperre geschützt, etwa durch PIN,
+Fingerabdruck oder Gesichtserkennung.
+</p>
+
+</div>
+
+</div>
+
+</section>
+
+<section>
+
+<div class="remember">
+
+<h3>📌 Merke Dir</h3>
+
+<p>
+Der Digitale Führerschein ist freiwillig und ergänzt Deinen
+Kartenführerschein.
+</p>
+
+<p>
+Für Fahrten ins Ausland solltest Du den Kartenführerschein weiterhin
+mitnehmen. Der Digitale Führerschein gilt zunächst nur in Deutschland.
+</p>
+
+</div>
+
+</section>
+
+<section>
+
+<h2>
+Führerschein und Fahrzeugschein nicht verwechseln
+</h2>
+
+<div class="card-grid">
+
+<div class="card">
+
+<h3>🪪 Digitaler Führerschein</h3>
+
+<p>
+Er weist nach, welche Fahrzeuge Du fahren darfst.
+</p>
+
+</div>
+
+<div class="card">
+
+<h3>🚗 Digitaler Fahrzeugschein</h3>
+
+<p>
+Er enthält die Daten eines zugelassenen Fahrzeugs und entspricht
+der Zulassungsbescheinigung Teil I.
+</p>
+
+</div>
+
+</div>
+
+</section>
+
+<section>
+
+<h2>
+Das benötigst Du zur Einrichtung
+</h2>
+
+<div class="card">
+
+<ul class="checklist">
+<li>ein geeignetes Smartphone mit aktivierter NFC-Funktion</li>
+<li>die aktuelle i-Kfz-App</li>
+<li>einen gültigen deutschen Kartenführerschein</li>
+<li>die elfstellige Führerscheinnummer</li>
+<li>einen Personalausweis mit aktivierter Online-Ausweisfunktion</li>
+<li>die sechsstellige PIN des Online-Ausweises</li>
+<li>eine sichere Bildschirmsperre auf Deinem Smartphone</li>
+</ul>
+
+</div>
+
+</section>
+
+<section>
+
+<div class="tip">
+
+<h3>💡 Mein Tipp: Zuerst nach einem Update suchen</h3>
+
+<p>
+Falls Dir in der i-Kfz-App noch keine Möglichkeit zum Hinzufügen
+des Digitalen Führerscheins angezeigt wird, öffne zuerst den App Store
+oder Google Play Store.
+</p>
+
+<p>
+Suche dort nach „i-Kfz“ und prüfe, ob die Schaltfläche
+„Aktualisieren“ angeboten wird.
+</p>
+
+<p>
+Bei mir wurde die neue Führerscheinfunktion erst nach der
+Aktualisierung der App angezeigt.
+</p>
+
+</div>
+
+</section>
+
+<section>
+
+<h2>
+Schritt für Schritt zum Digitalen Führerschein
+</h2>
+
+<div class="step-list">
+
+<div class="step">
+
+<div class="step-number">1</div>
+
+<div class="step-content">
+
+<h3>i-Kfz-App installieren oder aktualisieren</h3>
+
+<p>
+Öffne den offiziellen App Store Deines Smartphones, suche nach
+„i-Kfz“ und installiere die App beziehungsweise das angebotene Update.
+</p>
+
+</div>
+</div>
+
+<div class="step">
+
+<div class="step-number">2</div>
+
+<div class="step-content">
+
+<h3>Unterlagen bereitlegen</h3>
+
+<p>
+Lege Deinen Kartenführerschein und Deinen Personalausweis bereit.
+Du benötigst außerdem die sechsstellige PIN der Online-Ausweisfunktion.
+</p>
+
+</div>
+</div>
+
+<div class="step">
+
+<div class="step-number">3</div>
+
+<div class="step-content">
+
+<h3>Bereich „Dokumente“ öffnen</h3>
+
+<p>
+Öffne in der i-Kfz-App den Bereich „Dokumente“.
+</p>
+
+</div>
+</div>
+
+<div class="step">
+
+<div class="step-number">4</div>
+
+<div class="step-content">
+
+<h3>Führerschein hinzufügen</h3>
+
+<p>
+Tippe auf das Pluszeichen unter „Führerschein“.
+</p>
+
+</div>
+</div>
+
+<div class="step">
+
+<div class="step-number">5</div>
+
+<div class="step-content">
+
+<h3>Führerscheinnummer eingeben</h3>
+
+<p>
+Gib die elfstellige Nummer Deines Kartenführerscheins ein.
+Du findest sie auf dem Kartenführerschein unter Punkt 5.
+</p>
+
+</div>
+</div>
+
+<div class="step">
+
+<div class="step-number">6</div>
+
+<div class="step-content">
+
+<h3>Identität bestätigen</h3>
+
+<p>
+Folge den Hinweisen der App und identifiziere Dich mit Deinem
+Personalausweis, der Online-Ausweisfunktion und der zugehörigen PIN.
+</p>
+
+</div>
+</div>
+
+<div class="step">
+
+<div class="step-number">7</div>
+
+<div class="step-content">
+
+<h3>Digitalen Führerschein prüfen</h3>
+
+<p>
+Nach erfolgreicher Einrichtung sollte der Digitale Führerschein
+unter Deinen Dokumenten in der i-Kfz-App erscheinen.
+</p>
+
+</div>
+</div>
+
+</div>
+
+</section>
+
+<section>
+
+<h2>
+Was gilt bei einer Verkehrskontrolle?
+</h2>
+
+<div class="card">
+
+<p>
+Bei einer Verkehrskontrolle kannst Du den Digitalen Führerschein
+in der i-Kfz-App vorzeigen.
+</p>
+
+<p>
+Der Digitale Führerschein gilt zunächst nur innerhalb Deutschlands.
+Zusätzlich musst Du derzeit Deinen Personalausweis oder Reisepass
+vorzeigen können.
+</p>
+
+<p>
+Für Fahrten ins Ausland solltest Du deshalb weiterhin den
+Kartenführerschein mitnehmen.
+</p>
+
+</div>
+
+</section>
+
+<section>
+
+<div class="info-box">
+
+<h3>ℹ️ Der Kartenführerschein bleibt gültig</h3>
+
+<p>
+Du musst den Digitalen Führerschein nicht verwenden.
+</p>
+
+<p>
+Wenn Du kein geeignetes Smartphone besitzt oder die App nicht nutzen
+möchtest, kannst Du Deinen Kartenführerschein weiterhin wie gewohnt
+mitführen und vorzeigen.
+</p>
+
+</div>
+
+</section>
+
+<section>
+
+<h2>
+Was passiert bei leerem Akku oder defektem Smartphone?
+</h2>
+
+<div class="card">
+
+<p>
+Der Digitale Führerschein kann nur vorgezeigt werden, wenn das
+Smartphone funktioniert und die i-Kfz-App geöffnet werden kann.
+</p>
+
+<p>
+Ist der Akku leer, das Smartphone defekt oder die App nicht erreichbar,
+steht der digitale Nachweis in diesem Moment nicht zur Verfügung.
+</p>
+
+<p>
+Wenn Du für solche Situationen vorsorgen möchtest, kannst Du den
+Kartenführerschein weiterhin mitnehmen.
+</p>
+
+</div>
+
+</section>
+
+<section>
+
+<h2>
+Was gilt bei Verlust des Smartphones?
+</h2>
+
+<div class="card">
+
+<p>
+Der Digitale Führerschein ist durch die Gerätesperre Deines Smartphones
+geschützt.
+</p>
+
+<p>
+Schütze Dein Gerät deshalb mit einer sicheren PIN und, wenn vorhanden,
+zusätzlich mit Fingerabdruck oder Gesichtserkennung.
+</p>
+
+<p>
+Nutze außerdem die vom Gerätehersteller angebotenen Funktionen,
+um ein verlorenes Smartphone zu suchen, zu sperren oder aus der Ferne
+zu löschen.
+</p>
+
+</div>
+
+</section>
+
+<section>
+
+<div class="security">
+
+<h3>🛡️ Sicherheitshinweis</h3>
+
+<p>
+Lade die i-Kfz-App ausschließlich aus dem offiziellen App Store
+Deines Smartphones herunter.
+</p>
+
+<p>
+Gib die PIN Deines Online-Ausweises niemals am Telefon, per E-Mail,
+SMS oder Messenger weiter.
+</p>
+
+<p>
+Folge keinen Links aus unerwarteten Nachrichten, die angeblich zur
+Aktualisierung oder Bestätigung Deines Digitalen Führerscheins auffordern.
+</p>
+
+</div>
+
+</section>
+
+<section>
+
+<h2>
+Was ist beim Smartphonewechsel zu beachten?
+</h2>
+
+<div class="card">
+
+<p>
+Der Digitale Führerschein befindet sich in der i-Kfz-App auf Deinem
+Smartphone.
+</p>
+
+<p>
+Prüfe bei einem Gerätewechsel, ob Du die aktuelle i-Kfz-App auf dem
+neuen Gerät installieren und Dich erneut mit der Online-Ausweisfunktion
+identifizieren musst.
+</p>
+
+<p>
+Setze das bisherige Smartphone erst zurück, wenn Deine wichtigen
+digitalen Dokumente und Anwendungen auf dem neuen Gerät eingerichtet
+und geprüft wurden.
+</p>
+
+</div>
+
+</section>
+
+<section>
+
+<h2>
+Häufige Fragen
+</h2>
+
+<div class="card faq">
+
+<details>
+
+<summary>
+Ist der Digitale Führerschein verpflichtend?
+</summary>
+
+<p>
+Nein. Die Nutzung ist freiwillig. Dein Kartenführerschein bleibt gültig.
+</p>
+
+</details>
+
+<details>
+
+<summary>
+Kostet der Digitale Führerschein etwas?
+</summary>
+
+<p>
+Nein. Die i-Kfz-App und das Ausstellen des Digitalen Führerscheins
+sind kostenlos.
+</p>
+
+</details>
+
+<details>
+
+<summary>
+Gilt der Digitale Führerschein im Ausland?
+</summary>
+
+<p>
+Nein. Er gilt zunächst nur in Deutschland. Für Fahrten ins Ausland
+benötigst Du weiterhin den Kartenführerschein.
+</p>
+
+</details>
+
+<details>
+
+<summary>
+Brauche ich zusätzlich einen Personalausweis?
+</summary>
+
+<p>
+Ja. Beim Vorzeigen des Digitalen Führerscheins benötigst Du derzeit
+zusätzlich einen Personalausweis oder Reisepass.
+</p>
+
+</details>
+
+<details>
+
+<summary>
+Kann ich meinen alten Papierführerschein digitalisieren?
+</summary>
+
+<p>
+Für die Einrichtung wird ein deutscher Kartenführerschein benötigt.
+Ein alter Papierführerschein muss daher zunächst gegen einen
+Kartenführerschein getauscht werden.
+</p>
+
+</details>
+
+<details>
+
+<summary>
+Reicht ein Foto meines Führerscheins?
+</summary>
+
+<p>
+Nein. Der amtliche digitale Nachweis wird über die i-Kfz-App bereitgestellt.
+Ein einfaches Foto des Kartenführerscheins ist kein Digitaler Führerschein.
+</p>
+
+</details>
+
+<details>
+
+<summary>
+Kann ich auch meinen Fahrzeugschein in der App speichern?
+</summary>
+
+<p>
+Ja. Die i-Kfz-App kann neben dem Digitalen Führerschein auch
+Digitale Fahrzeugscheine verwalten.
+</p>
+
+</details>
+
+</div>
+
+</section>
+
+<section>
+
+<h2>
+Deine Checkliste zur Einrichtung
+</h2>
+
+<div class="card">
+
+<ul class="checklist">
+<li>i-Kfz-App installiert oder aktualisiert</li>
+<li>Führerscheinfunktion in der App sichtbar</li>
+<li>Kartenführerschein bereitgelegt</li>
+<li>elfstellige Führerscheinnummer gefunden</li>
+<li>Personalausweis mit aktivierter Online-Ausweisfunktion vorhanden</li>
+<li>sechsstellige PIN des Online-Ausweises bekannt</li>
+<li>NFC am Smartphone verfügbar</li>
+<li>sichere Gerätesperre eingerichtet</li>
+<li>Digitaler Führerschein erfolgreich hinzugefügt</li>
+<li>Personalausweis oder Reisepass für Kontrollen berücksichtigt</li>
+<li>Kartenführerschein für Auslandsfahrten eingeplant</li>
+</ul>
+
+</div>
+
+</section>
+
+<section>
+
+<div class="remember">
+
+<h3>📌 Merke Dir</h3>
+
+<p>
+Der Digitale Führerschein ist eine praktische und freiwillige Ergänzung
+zum Kartenführerschein.
+</p>
+
+<p>
+Er gilt zunächst nur in Deutschland und muss derzeit zusammen mit
+Personalausweis oder Reisepass vorgezeigt werden.
+</p>
+
+<p>
+Für Auslandsfahrten bleibt der Kartenführerschein erforderlich.
+</p>
+
+</div>
+
+</section>
+
+<section>
+
+<h2>
+Fazit
+</h2>
+
+<div class="card">
+
+<p>
+Der Digitale Führerschein bringt die Fahrerlaubnis in die offizielle
+i-Kfz-App und macht sie auf dem Smartphone verfügbar.
+</p>
+
+<p>
+Die Einrichtung ist gut machbar, wenn Kartenführerschein,
+Personalausweis, Online-Ausweisfunktion und PIN bereitliegen.
+</p>
+
+<p>
+Wenn die neue Funktion in Deiner i-Kfz-App noch nicht erscheint,
+solltest Du zuerst prüfen, ob ein Update verfügbar ist.
+Genau das war auch bei meiner eigenen Einrichtung erforderlich.
+</p>
+
+<p>
+Der Kartenführerschein bleibt trotzdem wichtig, vor allem für Fahrten
+ins Ausland oder wenn das Smartphone nicht verwendet werden kann.
+</p>
+
+</div>
+
+</section>
+
+<section>
+
+<h2>
+Offizielle weiterführende Informationen
+</h2>
+
+<div class="card source-list">
+
+<ul>
+
+<li>
+<a
+  href="https://www.bmv.de/SharedDocs/DE/Artikel/K/digitaler-fuehrerschein.html"
+  target="_blank"
+  rel="noopener noreferrer">
+  Bundesministerium für Verkehr: Der Digitale Führerschein in der i-Kfz-App
+</a>
+</li>
+
+<li>
+<a
+  href="https://www.bmv.de/ikfzapp"
+  target="_blank"
+  rel="noopener noreferrer">
+  Bundesministerium für Verkehr: Informationen zur i-Kfz-App
+</a>
+</li>
+
+<li>
+<a
+  href="https://www.verbraucherzentrale-rlp.de/wissen/reise-mobilitaet/unterwegs-sein/digitaler-fuehrerschein-wie-funktioniert-er-und-wer-kann-ihn-nutzen-127700"
+  target="_blank"
+  rel="noopener noreferrer">
+  Verbraucherzentrale Rheinland-Pfalz: Informationen zum Digitalen Führerschein
+</a>
+</li>
+
+</ul>
+
+</div>
+
+</section>
+
+</main>
+
+<footer>
+
+<h3>Digitalbotschafter Pirmasenser Land</h3>
+
+<p>
+Digitale Hilfe verständlich erklärt.
+</p>
+
+<p>
+Sicher. Einfach. Persönlich.
+</p>
+
+</footer>
+
+</body>
+</html>
